@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BSIT Smart Class Register</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef2f7;
+    color:#222;
+}
+
+header{
+    background:#102b50;
+    color:white;
+    text-align:center;
+    padding:25px 10px;
+}
+
+header h1{
+    margin:5px;
+}
+
+header p{
+    margin:6px;
+}
+
+.container{
+    padding:15px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.card{
+    background:white;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 2px 6px #ccc;
+    text-align:center;
+}
+
+.card h2{
+    color:#102b50;
+    font-size:25px;
+}
+
+section{
+    background:white;
+    margin-top:20px;
+    padding:18px;
+    border-radius:10px;
+}
+
+input,button,select{
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+button{
+    background:#102b50;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1c477a;
+}
+
+.present{
+    background:green;
+}
+
+.absent{
+    background:#c62828;
+}
+
+.delete{
+    background:#c62828;
+}
+
+.edit{
+    background:#e69b00;
+}
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:550px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#102b50;
+    color:white;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#555;
+}
+
+@media(min-width:650px){
+    .dashboard{
+        grid-template-columns:repeat(4,1fr);
+    }
+}
+
+</style>
+  <button onclick="logout()" style="
+background:#c62828;
+width:150px;">
+LOGOUT
+  </button>
+  <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#102b50">
+</head>
+
+<body>
+<div id="loginPage" style="
+background:#102b50;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;">
+
+<div style="
+background:white;
+padding:25px;
+border-radius:12px;
+width:100%;
+max-width:350px;
+text-align:center;">
+
+<h2>BSIT 1:2</h2>
+
+<h3>COORDINATOR LOGIN</h3>
+
+<p>ANKOLE WESTERN UNIVERSITY</p>
+
+<input type="text"
+id="username"
+placeholder="Enter username">
+
+<input type="password"
+id="password"
+placeholder="Enter password">
+
+<button onclick="login()">LOGIN</button>
+
+<p id="error" style="color:red;"></p>
+
+</div>
+</div>
+<header>
+
+<h1>BSIT SMART CLASS REGISTER</h1>
+
+<p>ANKOLE WESTERN UNIVERSITY</p>
+
+<p>Developed by Lawrence Naturinda</p>
+
+<p>Coordinator - BSIT</p>
+
+</header>
+
+<div class="container">
+
+<div class="dashboard">
+
+<div class="card">
+<h2 id="total">0</h2>
+<p>Total Students</p>
+</div>
+
+<div class="card">
+<h2 id="presentCount">0</h2>
+<p>Present Today</p>
+</div>
+
+<div class="card">
+<h2 id="absentCount">0</h2>
+<p>Absent Today</p>
+</div>
+
+<div class="card">
+<h2 id="attendanceRate">0%</h2>
+<p>Attendance Rate</p>
+</div>
+
+</div>
+
+<section>
+
+<h2>BSIT 1:2 STUDENT REGISTRATION</h2>
+
+<input type="text" id="studentName"
+placeholder="Full Name">
+
+<input type="text" id="regNumber"
+placeholder="University Registration Number">
+
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<input type="tel" id="phone"
+placeholder="Telephone Number">
+
+<input type="email" id="email"
+placeholder="Email Address">
+
+<button onclick="addStudent()">
+REGISTER STUDENT
+</button>
+
+</section>
+
+<section>
+
+<h2>student records</h2>
+
+<input type="text" id="search"
+placeholder="Search student..."
+oninput="displayStudents()">
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>No.</th>
+<th>Name</th>
+<th>Registration No.</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="studentTable"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Attendance Management</h2>
+
+<label>Select Attendance Date</label>
+
+<input type="date" id="attendanceDate">
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Student</th>
+<th>Registration No.</th>
+<th>Attendance</th>
+</tr>
+</thead>
+
+<tbody id="attendanceTable"></tbody>
+
+</table>
+
+</div>
+
+<button onclick="saveAttendance()">
+SAVE ATTENDANCE
+</button>
+
+</section>
+
+<section>
+
+<h2>Attendance Reports</h2>
+
+<button onclick="showReport()">
+VIEW ATTENDANCE REPORT
+</button>
+
+<div id="report"></div>
+
+</section>
+
+<section>
+
+<h2>Export Records</h2>
+
+<button onclick="exportStudents()">
+DOWNLOAD STUDENT REGISTER
+</button>
+
+<button onclick="exportAttendance()">
+DOWNLOAD ATTENDANCE REPORT
+</button>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>BSIT CLASS REGISTER</p>
+
+<p>Lawrence Naturinda | Class Coordinator</p>
+
+<p>ANKOLE WESTERN UNIVERSITY</p>
+
+</footer>
+
+<script>
+function login(){
+
+let username = document.getElementById("username").value.trim();
+
+let password = document.getElementById("password").value.trim();
+
+if(username.toLowerCase() === "lawrence" && password === "BSIT1234"){
+
+document.getElementById("loginPage").style.display = "none";
+
+document.querySelector("header").style.display = "block";
+
+document.querySelector(".container").style.display = "block";
+
+document.querySelector("footer").style.display = "block";
+
+}else{
+
+document.getElementById("error").textContent =
+"Incorrect username or password. Try again.";
+
+}
+
+}
+let students = JSON.parse(
+localStorage.getItem("bsitStudents")
+) || [];
+
+let attendance = JSON.parse(
+localStorage.getItem("bsitAttendance")
+) || {};
+
+
+const today = new Date().toLocaleDateString("en-CA");
+
+document.getElementById("attendanceDate").value = today;
+
+
+// REGISTER STUDENT
+  function addStudent(){
+
+const name = document.getElementById("studentName").value.trim();
+const reg = document.getElementById("regNumber").value.trim();
+const gender = document.getElementById("gender").value;
+const phone = document.getElementById("phone").value.trim();
+const email = document.getElementById("email").value.trim();
+
+if(!name || !reg || !gender || !phone){
+alert("Please fill in all required fields.");
+return;
+}
+
+if(students.some(s => s.reg.toLowerCase() === reg.toLowerCase())){
+alert("Registration number already exists.");
+return;
+}
+
+const newStudent = {
+id: Date.now(),
+studentID: "BSIT12-" + String(students.length + 1).padStart(3,"0"),
+name: name,
+reg: reg,
+gender: gender,
+phone: phone,
+email: email
+};
+
+students.push(newStudent);
+
+saveData();
+displayStudents();
+displayAttendance();
+updateDashboard();
+
+document.getElementById("studentName").value = "";
+document.getElementById("regNumber").value = "";
+document.getElementById("gender").value = "";
+document.getElementById("phone").value = "";
+document.getElementById("email").value = "";
+
+alert("Student registered successfully!");
+
+  }
+
+
+// SAVE DATA
+
+function saveData(){
+
+localStorage.setItem(
+"bsitStudents",
+JSON.stringify(students)
+);
+
+localStorage.setItem(
+"bsitAttendance",
+JSON.stringify(attendance)
+);
+
+}
+
+
+// DISPLAY STUDENTS
+
+function displayStudents(){
+
+let table = document.getElementById("studentTable");
+
+let search = document.getElementById("search").value.toLowerCase();
+
+table.innerHTML="";
+
+students
+.filter(s =>
+
+s.name.toLowerCase().includes(search) ||
+
+s.reg.toLowerCase().includes(search)
+
+)
+.forEach((s,index)=>{
+
+table.innerHTML += `
+
+<tr>
+
+<td>${index+1}</td>
+
+<td>${escapeHTML(s.name)}</td>
+
+<td>${escapeHTML(s.reg)}</td>
+
+<td>${escapeHTML(s.phone)}</td>
+
+<td>
+
+<button class="edit" onclick="editStudent(${s.id})">
+Edit
+</button>
+
+<button class="delete" onclick="deleteStudent(${s.id})">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+
+// EDIT STUDENT
+
+function editStudent(id){
+
+let student = students.find(s=>s.id===id);
+
+let name = prompt("Enter new name:",student.name);
+
+if(name===null)return;
+
+let reg = prompt("Enter new registration number:",student.reg);
+
+if(reg===null)return;
+
+let phone = prompt("Enter new phone number:",student.phone);
+
+if(phone===null)return;
+
+name=name.trim();
+reg=reg.trim();
+
+if(!name || !reg){
+
+alert("Name and registration number cannot be empty.");
+
+return;
+
+}
+
+if(students.some(s=>s.id!==id && s.reg.toLowerCase()===reg.toLowerCase())){
+
+alert("Registration number already exists.");
+
+return;
+
+}
+
+student.name=name;
+
+student.reg=reg;
+
+student.phone=phone.trim();
+
+saveData();
+
+displayStudents();
+
+displayAttendance();
+
+updateDashboard();
+
+}
+
+
+// DELETE STUDENT
+
+function deleteStudent(id){
+
+if(confirm("Are you sure you want to delete this student?")){
+
+students=students.filter(s=>s.id!==id);
+
+saveData();
+
+displayStudents();
+
+displayAttendance();
+
+updateDashboard();
+
+}
+
+}
+
+
+// DISPLAY ATTENDANCE
+
+function displayAttendance(){
+
+let table=document.getElementById("attendanceTable");
+
+let date=document.getElementById("attendanceDate").value;
+
+table.innerHTML="";
+
+students.forEach(s=>{
+
+let status=attendance[date]?.[s.id] || "";
+
+table.innerHTML += `
+
+<tr>
+
+<td>${escapeHTML(s.name)}</td>
+
+<td>${escapeHTML(s.reg)}</td>
+
+<td>
+
+<select id="status-${s.id}">
+
+<option value="">Select</option>
+
+<option value="Present" ${status==="Present"?"selected":""}>
+Present
+</option>
+
+<option value="Absent" ${status==="Absent"?"selected":""}>
+Absent
+</option>
+
+</select>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+
+// SAVE ATTENDANCE
+
+function saveAttendance(){
+
+let date=document.getElementById("attendanceDate").value;
+
+if(!date){
+
+alert("Select attendance date.");
+
+return;
+
+}
+
+attendance[date]={};
+
+students.forEach(s=>{
+
+let status=document.getElementById("status-"+s.id).value;
+
+if(status){
+
+attendance[date][s.id]=status;
+
+}
+
+});
+
+saveData();
+
+updateDashboard();
+
+alert("Attendance saved successfully!");
+
+}
+
+
+// DASHBOARD
+
+function updateDashboard(){
+
+let date=document.getElementById("attendanceDate").value;
+
+let records=attendance[date] || {};
+
+let present=Object.values(records).filter(
+x=>x==="Present"
+).length;
+
+let absent=Object.values(records).filter(
+x=>x==="Absent"
+).length;
+
+document.getElementById("total").textContent=students.length;
+
+document.getElementById("presentCount").textContent=present;
+
+document.getElementById("absentCount").textContent=absent;
+
+let rate=students.length ?
+Math.round((present/students.length)*100):0;
+
+document.getElementById("attendanceRate").textContent=rate+"%";
+
+}
+
+
+// ATTENDANCE REPORT
+
+function showReport(){
+
+let report=document.getElementById("report");
+
+let dates=Object.keys(attendance).sort().reverse();
+
+if(dates.length===0){
+
+report.innerHTML="<p>No attendance records available.</p>";
+
+return;
+
+}
+
+let html="<div class='table-container'><table>";
+
+html+="<tr><th>Date</th><th>Present</th><th>Absent</th></tr>";
+
+dates.forEach(date=>{
+
+let records=Object.values(attendance[date]);
+
+let p=records.filter(x=>x==="Present").length;
+
+let a=records.filter(x=>x==="Absent").length;
+
+html+=`
+
+<tr>
+
+<td>${date}</td>
+
+<td>${p}</td>
+
+<td>${a}</td>
+
+</tr>
+
+`;
+
+});
+
+html+="</table></div>";
+
+report.innerHTML=html;
+
+}
+
+
+// EXPORT STUDENTS
+
+function exportStudents(){
+
+let rows=[["Name","Registration Number","Phone"]];
+
+students.forEach(s=>{
+
+rows.push([s.name,s.reg,s.phone]);
+
+});
+
+downloadCSV(rows,"BSIT_Student_Register.csv");
+
+}
+
+
+// EXPORT ATTENDANCE
+
+function exportAttendance(){
+
+let rows=[["Date","Student Name","Registration Number","Status"]];
+
+Object.keys(attendance).forEach(date=>{
+
+students.forEach(s=>{
+
+let status=attendance[date][s.id] || "Not marked";
+
+rows.push([date,s.name,s.reg,status]);
+
+});
+
+});
+
+downloadCSV(rows,"BSIT_Attendance_Report.csv");
+
+}
+
+
+// DOWNLOAD CSV
+
+function downloadCSV(rows,filename){
+
+let csv=rows.map(row=>
+
+row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
+
+).join("\n");
+
+let blob=new Blob(["\uFEFF"+csv],{
+
+type:"text/csv;charset=utf-8;"
+
+});
+
+let url=URL.createObjectURL(blob);
+
+let link=document.createElement("a");
+
+link.href=url;
+
+link.download=filename;
+
+link.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+
+// PREVENT HTML INJECTION
+
+function escapeHTML(value){
+
+return String(value).replace(/[&<>"']/g,char=>({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+
+}[char]));
+
+}
+
+
+// DATE CHANGE
+
+document.getElementById("attendanceDate")
+.addEventListener("change",()=>{
+
+displayAttendance();
+
+updateDashboard();
+
+});
+
+
+// INITIAL DISPLAY
+
+function startApp(){
+
+displayStudents();
+
+displayAttendance();
+
+updateDashboard();
+
+}
+
+startApp();
+function logout(){
+
+document.getElementById("loginPage").style.display="flex";
+
+document.querySelector("header").style.display="none";
+
+document.querySelector(".container").style.display="none";
+
+document.querySelector("footer").style.display="none";
+
+document.getElementById("username").value="";
+
+document.getElementById("password").value="";
+
+}
+</script>
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register(
+            "./service-worker.js"
+        )
+        .then(() => console.log("App ready offline"))
+        .catch(error => console.log(error));
+
+    });
+
+}
+
+</script>
+</body>
+</html>

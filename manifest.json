@@ -1,0 +1,17 @@
+{
+  "name": "BSIT 1:2 Management System",
+  "short_name": "BSIT 1:2",
+  "description": "BSIT 1:2 Class Management Application - ANKOLE WESTERN UNIVERSITY",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#102b50",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
